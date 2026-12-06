@@ -348,10 +348,9 @@ function h2c(cp, ep, sp) {
 
 // ---------------------------------------------------------------- search
 // Node budget per cube (deterministic work budget, never the clock).
-// Raised from 12M after the draft graded 663,744: the search is monotonic in the
-// budget (same exploration order, extended), so more nodes can only shorten
-// solutions, never lengthen them.
-const NODE_BUDGET = 16000000;
+// 16M was tried and graded identically to 12M on the practice set (663,744),
+// so 12M is kept: same score, more wall-time margin.
+const NODE_BUDGET = 12000000;
 let nodes = 0;
 const path = new Int8Array(40);
 const bestPath = new Int8Array(40);
